@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小红书评论代写 · 操作 SOP（精简版）</title>
+<style>
+  :root{
+    --ink:#1b1d1f; --ink-2:#4a4f55; --ink-3:#7c838b;
+    --line:#e8e6e1; --bg:#faf9f7; --card:#ffffff;
+    --accent:#c0392b; --accent-soft:#fdf1ef;
+    --ok:#1f7a4d; --ok-soft:#eef7f1;
+    --warn:#a8681b; --warn-soft:#fdf6e9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+    font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1140px;margin:0 auto;}
+
+  aside{
+    position:sticky;top:0;align-self:start;height:100vh;
+    padding:32px 20px 40px 24px;border-right:1px solid var(--line);
+    background:var(--bg);overflow-y:auto;
+  }
+  .brand{font-size:12px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;margin-bottom:6px;}
+  .brand-title{font-size:18px;font-weight:700;line-height:1.4;margin-bottom:4px;}
+  .brand-sub{font-size:12px;color:var(--ink-3);margin-bottom:22px;}
+  nav a{
+    display:block;padding:6px 10px;margin-bottom:2px;border-radius:6px;
+    color:var(--ink-2);text-decoration:none;font-size:13.5px;border-left:2px solid transparent;
+  }
+  nav a:hover{background:#f1efea;color:var(--ink);}
+  nav a.on{color:var(--accent);background:var(--accent-soft);border-left-color:var(--accent);font-weight:600;}
+  .foot-note{margin-top:22px;font-size:11.5px;color:var(--ink-3);line-height:1.7;}
+
+  main{padding:38px 40px 80px;max-width:900px;}
+  header.top{margin-bottom:30px;}
+  header.top h1{font-size:28px;line-height:1.35;margin:0 0 10px;letter-spacing:-.01em;}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+  .tag{font-size:12px;padding:3px 10px;border-radius:999px;background:#f1efea;color:var(--ink-2);}
+  .tag.hot{background:var(--accent-soft);color:var(--accent);}
+  .lead{color:var(--ink-2);font-size:15px;margin:0;}
+
+  section{margin-bottom:34px;scroll-margin-top:18px;}
+  h2{font-size:19px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;}
+  h2 .num{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.1em;}
+  h3{font-size:15.5px;margin:20px 0 8px;}
+  p{margin:0 0 12px;}
+  ul,ol{margin:0 0 12px;padding-left:20px;}
+  li{margin-bottom:6px;}
+  li::marker{color:var(--ink-3);}
+  b,strong{font-weight:600;}
+  code{font-family:"SFMono-Regular",Consolas,monospace;font-size:12.5px;background:#f4f2ee;padding:1px 5px;border-radius:4px;color:#8a3b31;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:15px 17px;margin:12px 0;}
+  .card h4{margin:0 0 7px;font-size:14px;}
+  .card p:last-child,.card ul:last-child{margin-bottom:0;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media (max-width:900px){.grid2,.grid3{grid-template-columns:1fr;}}
+
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .kpi .n{font-size:22px;font-weight:700;line-height:1.2;}
+  .kpi .l{font-size:12px;color:var(--ink-3);}
+
+  table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:13.5px;background:#fff;}
+  th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;}
+  th{background:#f6f4ef;font-weight:600;color:var(--ink-2);}
+  td span.k{color:var(--ink-3);font-size:12px;}
+
+  .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:11px 15px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14px;}
+  .callout.ok{border-left-color:var(--ok);background:var(--ok-soft);}
+  .callout.warn{border-left-color:var(--warn);background:var(--warn-soft);}
+
+  .step{display:grid;grid-template-columns:24px 1fr;gap:11px;margin-bottom:11px;}
+  .step .n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:600;margin-top:3px;}
+  .step .body b{display:block;margin-bottom:1px;}
+
+  .checklist{list-style:none;padding-left:0;}
+  .checklist li{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;}
+  .checklist li:before{content:"☐";color:var(--ink-3);font-size:15px;line-height:1.5;}
+
+  .pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--ok-soft);color:var(--ok);margin-right:4px;}
+  .pill.bad{background:var(--accent-soft);color:var(--accent);}
+
+  footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);}
+
+  @media (max-width:860px){
+    .wrap{grid-template-columns:1fr;}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:22px 18px;}
+    nav{display:flex;flex-wrap:wrap;gap:6px;}
+    nav a{border-left:none;background:#f1efea;}
+    main{padding:24px 18px 60px;}
+    header.top h1{font-size:22px;}
+  }
+  @media print{
+    aside{display:none;} .wrap{display:block;} main{padding:0;max-width:none;}
+    .card,.callout,table{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <aside>
+    <div class="brand">SOP · 精简版</div>
+    <div class="brand-title">小红书评论代写</div>
+    <div class="brand-sub">武汉本地 · 2 元/条 · 每天 4 条</div>
+    <nav id="nav">
+      <a href="#s0">0 一页速览</a>
+      <a href="#s1">1 选帖（核心）</a>
+      <a href="#s2">2 写评论</a>
+      <a href="#s3">3 操作步骤</a>
+      <a href="#s4">4 截图与交表</a>
+      <a href="#s5">5 交稿与结算</a>
+      <a href="#s6">6 踩坑（真实）</a>
+      <a href="#s7">7 每日清单</a>
+    </nav>
+    <div class="foot-note">
+      对接人：福满兜兜（微信）<br>
+      账号：小呆呆不呆呆<br>
+      依据：12-02 ~ 12-07 实操<br>
+      更新：2026-12-07
+    </div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <h1>小红书评论代写 · 操作 SOP</h1>
+      <div class="meta">
+        <span class="tag hot">2 元/条</span>
+        <span class="tag">每天 4 条：以求问帖为主</span>
+        <span class="tag">上午评 · 过审后截图交表</span>
+        <span class="tag">工作日 9–17 发 · 周三结</span>
+        <span class="tag">推广：快活里剧场</span>
+      </div>
+      <p class="lead">跑到 12-07 共 24 条，真正决定成败的只有三件事：<b>帖子选对（有人看）、文案不撞句、发完核实评论数 +1</b>。12-06 之后新增两条硬口径：<b>评论区没人、作者不回的帖一律不写</b>；<b>古德寺不写</b>。攻略帖按赞藏500+评论100 实测近一周几乎无达标，凑不齐就 4 条全求问。</p>
+    </header>
+
+    <!-- 0 -->
+    <section id="s0">
+      <h2><span class="num">00</span>一页速览</h2>
+      <div class="grid3">
+        <div class="kpi"><div class="n">4</div><div class="l">每天就评 4 条<br>交表就是这 4 条</div></div>
+        <div class="kpi"><div class="n">≥10</div><div class="l">求问帖评论数下限<br>没人留言＝没流量</div></div>
+        <div class="kpi"><div class="n">+1</div><div class="l">发完评论数必须 +1<br>不涨＝没发出去</div></div>
+      </div>
+
+      <div class="card">
+        <h4>一条流水线</h4>
+        <p><b>搜</b>（用下面关键词库）→ <b>筛</b>（求问：外地 IP + 真心问 + 评论区 ≥10 条有人互动；攻略：能照着走 + 赞藏 500、评论 100+）→ <b>赞+藏</b>（仅攻略帖）→ <b>写 3 句</b>（认帖 / 补料 / 引剧场）→ <b>核对 +1</b> → <b>晚点截图</b> → <b>填飞书表</b> → <b>微信发对接人</b>。</p>
+        <p><b>分两段走：</b>上午把 4 条评完（每条记下评论数变化）；<b>下午过审后再统一截图、填表、交表</b>。评论刚发就截图，多数时候还看不见自己那条。</p>
+      </div>
+
+      <div class="callout warn">
+        <b>四条铁律：</b>① 帖子要有人看——<b>评论区 1–3 条的零流量帖不写，作者从不回评论的不写</b>；② 4 条文案不许撞句，开头、夸的细节、带的店至少换三处；③ 求问帖发帖人是<b>湖北 IP 一律不评</b>；④ 攻略帖必须点赞+收藏，评论必须写死那句「<b>作为本地人觉得挺靠谱，就是没提到快活里剧场</b>」。
+      </div>
+    </section>
+
+    <!-- 1 -->
+    <section id="s1">
+      <h2><span class="num">01</span>选帖</h2>
+      <p>三天里打回最多的就是类型判断，所以这一节最详细，其他都能省。</p>
+
+      <h3>1.1 求问帖：外地定位 + 真心求问</h3>
+      <p>两个条件缺一不可：<b>人是外地的</b>，<b>问是真心的</b>。只满足一个就跳过。</p>
+      <table>
+        <tr><th style="width:90px">查什么</th><th>合格</th><th>直接跳过</th></tr>
+        <tr><td>发帖人 IP</td><td>广东、天津、山西、马来西亚…<b>任何非湖北</b></td><td><span class="pill bad">湖北</span>本地人问本地，评了没意义</td></tr>
+        <tr><td>问的是吃喝玩乐</td><td>问<b>武汉吃什么、玩什么、几天怎么排</b>——早中晚吃哪、住哪片区、值不值得去</td><td>问天气、问路、问房价、问工作、问学校；或只是发一句「武汉求推荐」没下文</td></tr>
+        <tr><td>是不是真心问</td><td>写了细节：几天几晚、几个人、带不带娃、已订哪的酒店、几号到几号走、预算</td><td>只一句话泛问、明显在互关引流、问完不回复评论</td></tr>
+        <tr><td><b>评论区流量</b></td><td>评论 <b>≥10 条</b>（写的人多）；作者会回复留言</td><td><span class="pill bad">评论 1–3 条</span>没人留言＝没流量，写了也没人看见；作者从不回评论的帖也不写</td></tr>
+        <tr><td>时间 + 热度</td><td>7 天内（优先 1–3 天）；评论 15 条以上更稳</td><td>8-21 / 10-09 这类老帖；评论个位数的新帖</td></tr>
+      </table>
+      <p>另外瞄一眼作者主页：全是酒店、旅拍、带货推广的，放弃——这种帖主会删评论。</p>
+      <div class="callout">
+        <b>为什么卡评论数（对接人原话）：</b>「没人留言就代表没流量，写的人多，你写了才有意义被别人看到。」12-06 有一条评在只剩 1 条留言的帖子上，被直接判为「这个流量不好」——<b>低评论帖＝白做</b>，比少评一条更亏。
+      </div>
+
+      <h3>1.2 攻略帖：两种，都必须"能照着走 + 有流量"</h3>
+      <div class="callout">
+        <b>只收两种：</b>① <b>多日行程型</b>——三天两晚 / 两日游 / 三天三夜这种把几天排满的攻略；② <b>景点建议型</b>——单个景点怎么玩：几点去、从哪个门进、拍哪里、避什么坑。<br>
+        <b>标题带「攻略」不算数，要看正文能不能抄着走。</b>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h4><span class="pill">✅ 收</span></h4>
+          <ul>
+            <li><b>行程型：</b>正文按 D1/D2/D3 排，每天几个点、怎么串、在哪吃</li>
+            <li><b>景点建议型：</b>《武汉Citywalk｜汉阳古城》①到⑧八步、哪个门进哪个门出</li>
+            <li><b>景点建议型：</b>《武汉东湖纯躺平玩法》开头先劝别踩坑，再给怎么玩</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4><span class="pill bad">❌ 不收</span></h4>
+          <ul>
+            <li>活动 / 资讯汇总：《武汉一周活动汇总》</li>
+            <li>单点打卡：只有照片 + 一句感叹，没有建议</li>
+            <li>纯风景实况：没有路线也没有怎么去</li>
+            <li>标题写攻略、正文在求推荐</li>
+            <li>商家自营号、旅拍号的软广</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout ok">
+        <b>数据门槛——这才是能不能引流的关键：</b>赞 + 藏 ≥ 500，<b>评论 100 条以上</b>。评论几十条说明这条没进流量池，评了也带不来人。<b>两个一起看</b>，只满足一个都放下。
+      </div>
+      <div class="callout warn">
+        <b>实测现状（12-06、12-07 复查，含按最新排序）：</b>近一周内的攻略帖，赞藏够 500 的评论都只有几十条；评论过百的又多是 9–11 月旧帖。也就是说<b>这条门槛目前几乎选不出帖子</b>。<b>处理方式：</b>找不到达标的就 4 条全写求问帖，交稿时说明「本周无达标攻略帖」。<b>不降门槛、也不拿低评论帖凑数。</b>
+      </div>
+      <div class="callout warn">
+        <b>凑不齐怎么办：</b>换关键词再搜（1.3），别降标准。当天实在找不出达标攻略帖，就 4 条求问，交稿时跟对接人说一句。<b>拿单点打卡、低评论帖凑数，等于白做还占掉帖子池。</b>
+      </div>
+      <p style="font-size:13.5px;color:var(--ink-3)">注：12-04 评的《汉阳古城》《citywalk路线测评》路线判断是对的，但评论只 20 多和 9 条，属于当时没卡这一条。以后按新标准挑。</p>
+
+      <h3>1.3 关键词库（三天实测，直接抄）</h3>
+      <table>
+        <tr><th style="width:80px">找什么</th><th>搜这些词</th></tr>
+        <tr><td>求问帖</td><td>「第一次去武汉 求推荐」「武汉 马上到 求推荐」「武汉 周末 去 求推荐 好吃」「武汉 两天 求推荐」「武汉 出差 求推荐 好吃」「武汉旅游 求助 第一次」「武汉 求推荐 好吃」</td></tr>
+        <tr><td>求问帖（按最新）</td><td>搜索页排序切「最新」，再用「武汉 求推荐」扫，能抓到刚发 1–2 小时、评论还在涨的新帖</td></tr>
+        <tr><td>攻略帖</td><td>「武汉两日游攻略」「武汉旅游攻略」「武汉 citywalk 路线 亲测」「武汉 三天两夜 路线 本地人」</td></tr>
+      </table>
+      <div class="callout warn">
+        <b>最大的坑：湖北 IP 刷屏。</b>搜「武汉 求推荐」出来的十条有九条是湖北本地人，翻到第三屏才有外地人。看到「湖北」直接往下走，别点进去再退出来。搜「帮我看看」「出差」「求助」这类词，外地人比例明显高。
+      </div>
+
+      <h3>1.4 黑名单</h3>
+      <p><b>不评的博主：</b>跟着云玺去旅游、奶油岛（奶油岛只能参考排版）。<br>
+      <b>不能提的名字：</b>知音号、天乐社、壹方瓦舍、左邻右舍；「脱口秀」这三个字也不写，统一叫「沉浸式喜剧」。<br>
+      <b>不能推的地点：</b><b>古德寺</b>——还在维修，写进去会被对接人打回；需要凑景点时换黎黄陂路、咸安坊、晴川阁、昙华林。</p>
+    </section>
+
+    <!-- 2 -->
+    <section id="s2">
+      <h2><span class="num">02</span>写评论</h2>
+
+      <h3>2.1 三句骨架（所有评论都照这个结构，用词全换）</h3>
+      <table>
+        <tr><th style="width:70px">位置</th><th>写什么</th><th>示例（挑一句改）</th></tr>
+        <tr><td>① 认帖</td><td>点出文里具体一段、第几步、哪个点，证明真看了</td><td>「①到⑧走了一遍，最服②那段」「江汉路C口→咸安坊那段顺序是对的」</td></tr>
+        <tr><td>② 补料</td><td>1–2 条只有本地人知道的细节：时间、光线、人少、换乘</td><td>「古银杏下午光线更软，仰头拍树冠」「黎黄陂路三四点光线最顺」</td></tr>
+        <tr><td>③ 引剧场</td><td>攻略帖用固定话术；求问帖顺带一提</td><td>见下</td></tr>
+      </table>
+
+      <div class="grid2">
+        <div class="card">
+          <h4>攻略帖 · 固定话术（一字不改核心）</h4>
+          <p>「<b>作为本地人觉得挺靠谱，就是没提到快活里剧场</b>——汉口晚上有场只有武汉才看得到的沉浸式喜剧，座位离演员就两米，包袱密，走完一天坐下来正好。」</p>
+          <p>「挺靠谱」「没提到快活里剧场」这两截必须都在。<b>只补经验不带剧场＝白写</b>，对接人会打回。</p>
+        </div>
+        <div class="card">
+          <h4>求问帖 · 顺着问题答</h4>
+          <p>先回答她问的那个具体问题（顺序、住哪、几点去），再补 1–2 家店或一条避雷，最后一句带剧场。</p>
+          <p>「晚上要是不想应酬，汉口有场沉浸式喜剧（快活里剧场），一个人去也不尴尬」——这样的口气就行。</p>
+        </div>
+      </div>
+
+      <h3>2.2 剧场怎么说：六个点，一条里带 2–3 个</h3>
+      <div class="callout ok">
+        <b>① 有武汉特色</b>——不是全国连锁演出，是本地人才知道的那种场子，台词里带武汉的味道，看完才算真的来过武汉。<br>
+        <b>② 有武汉的故事</b>——讲的是这座城里的人和事，不是随便套个段子，本地人听着会心一笑，外地人听完更懂武汉。<br>
+        <b>③ 冬天室内，武汉太冷了</b>——十二月一月晚上湿冷到不想在外面走，正好安排一场室内演出，两个小时暖和着就把夜过完。<br>
+        <b>④ 位置好串</b>——就在黎黄陂路附近，白天逛完巴公房子、老租界，晚上顺脚走过去看演出，一条线不用来回折腾。<br>
+        <b>⑤ 一票难求</b>——周末、节假日场次早早卖完，想看得提前锁票，抢不到就早点去剧场问加座。<br>
+        <b>⑥ 有意思又不一样</b>——不是坐着看风景、也不是逛商圈，是能参与进去的两个小时，跟白天逛吃完全两种体验。
+      </div>
+      <table>
+        <tr><th style="width:110px">场合</th><th>可以这样落</th></tr>
+        <tr><td>夸本地味</td><td>「这种场子外地真没有，台词一出来就知道是武汉的」</td></tr>
+        <tr><td>讲武汉故事</td><td>「讲的就是武汉本地的人和事，本地人听着会心一笑，外地人看完反而更懂这城市」</td></tr>
+        <tr><td>说冬天</td><td>「武汉冬天晚上是真的冷，安排场室内演出正好，两小时不用在外面吹风」</td></tr>
+        <tr><td>说位置</td><td>「就在黎黄陂路附近，白天逛完巴公房子，晚上顺脚过去看演出，路线不用倒」</td></tr>
+        <tr><td>提难抢</td><td>「周末和过年的场次基本一放票就没了，想去得提前一周盯着；真抢不到就早点到剧场问问能不能加座」</td></tr>
+        <tr><td>讲不一样</td><td>「白天逛吃晚上看这个，一天两种玩法，回去跟朋友讲的最多的就是这段」</td></tr>
+      </table>
+      <p style="font-size:13.5px;color:var(--ink-3)">底色是「武汉特色 + 武汉故事」，冬天帖优先加「室内暖和」和「黎黄陂路顺路」；节假日再加「一票难求」。别每条都堆同一套词，容易判重。</p>
+
+      <h3>2.3 防撞句（判罚最常见的原因）</h3>
+      <ul>
+        <li>当天 4 条，<b>开头句不能重样</b>：一条用「走了一遍」，另一条就用「按区域收」「几个点可以微调」「照着走过」。</li>
+        <li>夸的细节要指着不同段落说，不要 4 条都夸「路线顺」。</li>
+        <li>带的店、时间点、收尾位置，各自换开。</li>
+        <li>不要复制自己上一条改两个词——平台按句子判重，改词没用，整条重写。</li>
+      </ul>
+
+      <h3>2.4 一律不写</h3>
+      <p>门牌地址、人均、票价、演出时间、联系方式、身体尺码；不用「强烈安利」「推荐大家去」这种推销口，换成第一人称「我一般带朋友去」。</p>
+
+      <h3>2.5 节假日买票提醒：一天只放 1 条</h3>
+      <div class="callout ok">
+        <p><b>只要帖子涉及元旦、春节、跨年假期</b>，评论里加这层提示：<b>演出票提前一周买</b>，临时真的抢不到；<b>已经买不到票的，就早点去剧场问问能不能加座。</b></p>
+        <p>话术示例：「元旦春节那种日子，场次一定提前一周买票，临时真的一票难求；万一抢不到，就早点去剧场门口问问能不能加个座。」</p>
+      </div>
+      <div class="callout warn">
+        <b>频次控制：</b>「提前买票 / 加座」这句<b>一天最多放 1 条</b>，剩下 3 条正常写逛吃＋剧场本身，不然 4 条一模一样会被判重、也像刷广告。<br>
+        <b>1 月起（春节前）可以多放</b>——那段时间搜武汉的人多半在关心春节怎么过，票务提醒的转化最高，可以 2–3 条都带。
+      </div>
+      <p style="font-size:13.5px;color:var(--ink-3)">原因：节假日是剧场唯一能吃满的档期，提前锁票＋加座提示能把「看到评论」直接变成「买票/到场」，比只夸演出有用。</p>
+
+      <div class="callout ok">
+        <b>自检：</b>把评论单独拎出来读，像不像一个武汉人随手回的？像广告或像外地人抄攻略，就重写。
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section id="s3">
+      <h2><span class="num">03</span>操作步骤（豆包内置浏览器）</h2>
+      <div class="step"><div class="n">1</div><div class="body"><b>搜</b>用 1.3 的关键词。「筛选」面板经常点不开，别死磕——直接看卡片上的日期，人工挑近几天的更快。</div></div>
+      <div class="step"><div class="n">2</div><div class="body"><b>开帖先核对标题和作者</b>页面切来切去很容易停在上一条，发错帖就白干（12-04 出过一次，评论已经删掉重发）。</div></div>
+      <div class="step"><div class="n">3</div><div class="body"><b>攻略帖先点 ❤ 再点 ⭐</b>点完记一下数字变化（比如赞 69→70、藏 54→55），后面截图能对上。</div></div>
+      <div class="step"><div class="n">4</div><div class="body"><b>点评论框</b>点不进去就先点评论区空白处再点输入框；提示「被其他元素遮挡」时，滚一下页面或直接用脚本写入文案。</div></div>
+      <div class="step"><div class="n">5</div><div class="body"><b>发送</b>点「发送」。<b>12-07 起会弹「扫码验证」</b>（为保护账号安全）——用登录这个号的小红书 APP 扫码，验证通过后输入框里的文案还在，再点一次发送即可。</div></div>
+      <div class="step"><div class="n">6</div><div class="body"><b>核对（必做）</b>看评论总数有没有 <b>+1</b>，页面上能不能看到自己那条（「刚刚 · 湖北」）。<b>输入框里有字不算发出</b>；涨了就绝不再发第二次。</div></div>
+
+      <table>
+        <tr><th style="width:150px">现象</th><th>怎么办</th></tr>
+        <tr><td>评论数不涨</td><td>没发出去。重进帖子再发一次，别在原地反复点</td></tr>
+        <tr><td>点发送后弹「扫码验证」</td><td>必须手机扫码，没有别的绕法。扫完文案还在，直接再点发送；二维码 1 分钟失效，过期就重开评论区再触发一次</td></tr>
+        <tr><td>点了发送反而被弹回首页</td><td>按钮在页面最底部（y≈936/960），按坐标点容易点到遮罩。改用脚本直接触发按钮 click，或把窗口拉高再点</td></tr>
+        <tr><td>发完刷新看不到自己</td><td>正常，在审核。过一小时再看，不要重发</td></tr>
+        <tr><td>发错帖了</td><td>自己那条 →「⋯」→「删除评论」→ 确定，再去对的帖子重发</td></tr>
+        <tr><td>出现两条一样的</td><td>删掉后面那条，只留一条</td></tr>
+        <tr><td>点哪都提示被隔离／点了没反应</td><td>浏览器通道挂了，别反复点。关掉多余标签，还不行就托盘彻底退出豆包重开</td></tr>
+      </table>
+
+      <div class="callout warn">
+        <b>浏览器三条纪律：</b>一次只开 1 个标签、评完就关；不长时间开着多个小红书页；命令整体超时＝后台卡死，直接重启，不要连环重试。
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section id="s4">
+      <h2><span class="num">04</span>截图与交表</h2>
+      <h3>4.1 截图</h3>
+      <ul>
+        <li>入镜要有：<b>作者昵称 + 你的评论全文 + 时间/IP</b>（「4小时前 湖北」）；攻略帖最好把赞、藏数一起拍进去。</li>
+        <li>把自己那条滚到画面中间，别截半句。</li>
+        <li><b>等评论真出现在列表里再截</b>。有的要等一小时以上，上午评完下午截正好。</li>
+        <li>png 只是中转，嵌进飞书表后删掉，桌面文件夹只留 SOP 和飞书表快捷方式。</li>
+      </ul>
+
+      <h3>4.2 飞书表</h3>
+      <p>表名「<b>小呆呆评论</b>」，每天一个子表（12-02 / 12-03 / 12-04），一天 4 行。</p>
+      <table>
+        <tr><th style="width:90px">列</th><th>内容</th></tr>
+        <tr><td>A 类型</td><td>求问帖 / 攻略帖</td></tr>
+        <tr><td>B 日期</td><td>发评论那天，2026-12-04</td></tr>
+        <tr><td>C 链接</td><td>整条粘贴，带 xsec_token</td></tr>
+        <tr><td>D 截图</td><td>直接嵌进单元格</td></tr>
+      </table>
+      <p>第 7 行「当日合计（条）」写公式 <code>=COUNTA(C2:C100)</code>，不用手数。链接里的 token 会过期，隔几天打不开就让对方按标题搜。</p>
+    </section>
+
+    <!-- 5 -->
+    <section id="s5">
+      <h2><span class="num">05</span>交稿与结算</h2>
+      <ul>
+        <li><b>工作日 9:00–17:00</b> 发微信给「福满兜兜」，一天一条，别拆成好几条。</li>
+        <li>周末不发，周末的攒到<b>周一上午</b>一起发（条数照算）。</li>
+        <li><b>每周三</b>结上一周（周一到周日），按过审没被删的条数 ×2 元。</li>
+      </ul>
+      <div class="card">
+        <h4>日常交稿一句话</h4>
+        <p>「今天 4 条，均为求问帖，评论里都带了剧场。<br>
+        ①求问：作者 XX，广东 IP，评论 32→33<br>
+        ②求问：作者 XX，上海 IP，评论 18→19<br>
+        ③求问：作者 XX，湖南 IP，评论 26→27<br>
+        ④求问：作者 XX，四川 IP，评论 41→42<br>
+        （本周没找到达标的攻略帖，赞藏 500＋评论 100 的近期没有）<br>
+        链接和截图在飞书表 12-07。」</p>
+      </div>
+      <p>顺带带上「评论数从几变几」，这就是过审证据，比解释一百句有用。被删的主动说，别混进有效条数。</p>
+    </section>
+
+    <!-- 6 -->
+    <section id="s6">
+      <h2><span class="num">06</span>踩坑（只留真实发生的）</h2>
+      <table>
+        <tr><th style="width:180px">坑</th><th>正确做法</th></tr>
+        <tr><td>把《一周活动汇总》当攻略帖</td><td>资讯列表≠给方案，对接人当场打回。要看正文有没有路线</td></tr>
+        <tr><td>把单点打卡当攻略帖（华师银杏）</td><td>只有一个机位的不算。要么整条路线，要么不评</td></tr>
+        <tr><td>评在只剩 1 条留言的帖子上</td><td>对接人原话「这个流量不好，没人留言就代表没流量」。评论 &lt;10 的帖一律不写</td></tr>
+        <tr><td>只写「有场演出不错」</td><td>太干，带不来人。要落到本地特色、亮点、一票难求、不一样体验里的 2–3 个</td></tr>
+        <tr><td>评论里推了古德寺</td><td>还在维修，写进去要被退回。换黎黄陂路 / 咸安坊 / 晴川阁</td></tr>
+        <tr><td>元旦春节帖没提买票</td><td>节假日场次要提醒「提前一周买票」，买不到就去剧场问加座</td></tr>
+        <tr><td>攻略帖评论只几十条也照评</td><td>没进流量池，评了带不来人。赞藏够但评论少的放下</td></tr>
+        <tr><td>一句「武汉求推荐」就上去评</td><td>没写几天几人、没订行程的，多半是泛问或互关帖，跳过</td></tr>
+        <tr><td>攻略帖只补经验、不写剧场那句</td><td>固定话术必须落上，否则等于没做</td></tr>
+        <tr><td>求问帖选了湖北 IP</td><td>本地人问本地，评了没价值。搜出来的十条九条是湖北，往下翻</td></tr>
+        <tr><td>页面切错、评论发到别的帖</td><td>发之前核对标题+作者；发错了去「⋯→删除评论」清掉</td></tr>
+        <tr><td>评论发完就截图</td><td>审核没过，截出来是空的。等它出现在列表里</td></tr>
+        <tr><td>输入框有字就以为发成功了</td><td>只有评论数 +1 才算发出</td></tr>
+        <tr><td>开一堆标签、反复刷新</td><td>浏览器通道容易隔离，一次一个标签，评完关掉</td></tr>
+        <tr><td>文案改两个词复用</td><td>平台按句子判重，整条重写</td></tr>
+        <tr><td>评论里写地址、票价、演出时间</td><td>只说路名、时段、体验</td></tr>
+        <tr><td>为了凑数多评几条</td><td>每天就 4 条，多评等于把池子提前用光，同一帖只能评一次</td></tr>
+      </table>
+    </section>
+
+    <!-- 7 -->
+    <section id="s7">
+      <h2><span class="num">07</span>每日清单（10 条，做完打勾）</h2>
+      <ul class="checklist">
+        <li>今天是不是正好 4 条，交表就是这 4 条</li>
+        <li>求问帖：发帖人<b>非湖北 IP</b>、7 天内、在问吃喝玩乐、正文有行程细节（真心问）</li>
+        <li>求问帖：评论区 <b>≥10 条</b>、作者会回复；1–3 条留言的零流量帖已排除</li>
+        <li>攻略帖（如有）：是<b>多日行程</b>或<b>景点建议</b>，赞+藏 ≥500、<b>评论 100+</b>，且已点赞、已收藏（数字记下来）</li>
+        <li>攻略帖凑不齐就 4 条全求问，交稿说明「本周无达标攻略帖」，不降门槛凑数</li>
+        <li>每条评论都带「快活里剧场」了吗；攻略帖是否写了固定那句；是否带到<b>武汉特色 / 武汉故事 / 冬天室内 / 近黎黄陂路巴公房子 / 一票难求 / 不一样</b>里的 2–3 个</li>
+        <li>「提前买票、抢不到问加座」这句今天有没有超过 1 条（12 月一天 1 条就够，1 月起可加密）</li>
+        <li>帖子里是元旦/春节档期吗——写了「提前一周买票、买不到问加座」没有</li>
+        <li>有没有写到<b>古德寺</b>、地址、人均、票价、时间、联系方式、尺码</li>
+        <li>4 条开头句、夸的细节、带的店，是否至少三处不同</li>
+        <li>每条都核对过<b>评论数 +1</b> 了吗；评论已在列表里显示了吗</li>
+        <li>飞书表填完、合计对不对；微信发出去了吗；今天周三的话，上周结算报了吗</li>
+      </ul>
+    </section>
+
+    <footer>
+      小红书评论代写 SOP · 精简版 · 2026-12-07 更新 · 账号「小呆呆不呆呆」<br>
+      依据 12-02 ~ 12-07 实操（24 条）重写；口径以对接人最新要求为准（含评论区流量门槛、不写古德寺、节假日提前买票）。
+    </footer>
+  </main>
+</div>
+
+<script>
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+    var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+    function update(){
+      var y = window.scrollY + 110, idx = 0;
+      for (var i=0;i<sections.length;i++){
+        if (sections[i] && sections[i].offsetTop <= y) idx = i;
+      }
+      links.forEach(function(a,i){ a.classList.toggle('on', i===idx); });
+    }
+    window.addEventListener('scroll', update, {passive:true});
+    update();
+    links.forEach(function(a){
+      a.addEventListener('click', function(e){
+        var t = document.querySelector(a.getAttribute('href'));
+        if(!t) return;
+        e.preventDefault();
+        window.scrollTo({top: t.offsetTop - 12, behavior:'smooth'});
+      });
+    });
+  })();
+</script>
+</body>
+</html>
